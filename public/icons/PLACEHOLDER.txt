@@ -1,0 +1,7 @@
+Add these two PNG files here:
+  - icon-192.png  (192x192 pixels)
+  - icon-512.png  (512x512 pixels)
+
+These are used for the iPhone home screen icon.
+Design tool: canva.com — make a 1024x1024 design then export at both sizes.
+Recommended: pink gradient background (#FF3D7F → #FFB347) with a white star or KK letters.

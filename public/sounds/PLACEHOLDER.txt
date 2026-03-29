@@ -1,0 +1,9 @@
+Add these three MP3 files here:
+  - coin-clink.mp3
+  - bill-rustle.mp3
+  - register-ding.mp3
+
+Free sources:
+  - freesound.org
+  - pixabay.com/sound-effects
+  - mixkit.co/free-sound-effects
