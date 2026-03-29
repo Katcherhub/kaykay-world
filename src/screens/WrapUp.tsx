@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import SpeakButton, { SpeakRow } from '@/components/SpeakButton'
+import SpeakButton from '@/components/SpeakButton'
 import ShareCard from '@/components/ShareCard'
 import ConfettiBlast from '@/components/ConfettiBlast'
 import { loadProgress } from '@/lib/progress'

@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import SpeakButton, { SpeakRow } from '@/components/SpeakButton'
 import ConfettiBlast from '@/components/ConfettiBlast'
-import { moneyScenarios, moneyItems, formatMoney, calcTotal, MoneyItem } from '@/data/moneyItems'
+import { moneyScenarios, formatMoney, calcTotal, MoneyItem } from '@/data/moneyItems'
 
 export default function MoneySkills() {
   const navigate = useNavigate()

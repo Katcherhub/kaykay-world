@@ -13,7 +13,7 @@
 
 import { useState, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { speak, stopSpeaking, isSpeaking } from '@/lib/voice'
+import { speak, stopSpeaking } from '@/lib/voice'
 
 // ─── Types ────────────────────────────────────────────────────────
 
@@ -35,6 +35,8 @@ interface SpeakButtonProps {
   className?: string
   /** Called after speech completes or errors */
   onSpoken?: () => void
+  /** Optional click handler (e.g. stopPropagation in nested buttons) */
+  onClick?: (e: React.MouseEvent) => void
 }
 
 // ─── Size Maps ────────────────────────────────────────────────────
@@ -125,6 +127,7 @@ export default function SpeakButton({
   label,
   className = '',
   onSpoken,
+  onClick,
 }: SpeakButtonProps) {
   const [playing, setPlaying] = useState(false)
   const [wasAutoSpoken, setWasAutoSpoken] = useState(false)
@@ -177,7 +180,7 @@ export default function SpeakButton({
         ref={autoSpeakRef}
         type="button"
         aria-label={label ?? `Hear: ${text}`}
-        onClick={handleSpeak}
+        onClick={(e) => { onClick?.(e); handleSpeak() }}
         className={[
           'relative inline-flex items-center justify-center rounded-full',
           'transition-all duration-150',

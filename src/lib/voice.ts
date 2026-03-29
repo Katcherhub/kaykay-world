@@ -14,8 +14,7 @@ const ELEVENLABS_KEY     = import.meta.env.VITE_ELEVENLABS_KEY     as string | u
 const ELEVENLABS_VOICE   = import.meta.env.VITE_ELEVENLABS_VOICE_ID as string | undefined
 
 // ─── State ────────────────────────────────────────────────────────
-let currentAudio:    HTMLAudioElement | null = null
-let currentUtterance: SpeechSynthesisUtterance | null = null
+let currentAudio: HTMLAudioElement | null = null
 let _isSpeaking = false
 
 // Audio cache so we don't re-fetch the same phrase twice per session
@@ -38,7 +37,6 @@ export function stopSpeaking(): void {
   if (window.speechSynthesis) {
     window.speechSynthesis.cancel()
   }
-  currentUtterance = null
   _isSpeaking = false
 }
 
@@ -146,7 +144,6 @@ function speakBrowser(text: string): void {
   window.speechSynthesis.cancel()
 
   const utterance = new SpeechSynthesisUtterance(text)
-  currentUtterance = utterance
 
   // Try to find a natural female voice
   const voices = window.speechSynthesis.getVoices()
@@ -165,14 +162,8 @@ function speakBrowser(text: string): void {
   utterance.volume = 1.0
   utterance.lang   = 'en-US'
 
-  utterance.onend = () => {
-    _isSpeaking = false
-    currentUtterance = null
-  }
-  utterance.onerror = () => {
-    _isSpeaking = false
-    currentUtterance = null
-  }
+  utterance.onend  = () => { _isSpeaking = false }
+  utterance.onerror = () => { _isSpeaking = false }
 
   window.speechSynthesis.speak(utterance)
 }
